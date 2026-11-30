@@ -40,8 +40,6 @@ in {
       split-divider-color = colors.normal.black;
 
       working-directory = dotfiles;
-
-      command = "${pkgs.herdr}/bin/herdr";
     };
 
     themes.dark = {

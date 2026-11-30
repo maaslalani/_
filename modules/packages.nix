@@ -52,7 +52,6 @@
     gum
     gws
     handy
-    herdr
     htop
     httpie
     hunk
