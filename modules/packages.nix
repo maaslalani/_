@@ -55,6 +55,7 @@
     htop
     httpie
     hunk
+    husky
     imagemagick
     jdk25
     jq
@@ -93,7 +94,6 @@
     # codex
     crush
     gemini-cli-bin
-    grok-build
     ollama
     omp
     opencode

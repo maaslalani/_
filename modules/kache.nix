@@ -9,7 +9,7 @@ in {
     [cache]
     auto_recover_targets = true
     local_max_size = "300GiB"
-    cache_executables = true
+    cache_executables = false
     explain_miss = true
   '';
 
