@@ -193,7 +193,7 @@ in {
       goi = "go install";
 
       # rust
-      cr = ''() { [[ "$PWD" == */apps/chisel ]] || cd apps/chisel || return; cargo run -- --permission-mode smart "$@" }'';
+      cr = ''() { [[ "$PWD" == */apps/chisel ]] || cd apps/chisel || return; cargo run -- "$@" }'';
       cb = "cargo build";
       ct = "cargo test";
       cl = "cargo clippy";
@@ -209,12 +209,14 @@ in {
       zt = "zig build test";
 
       # nix
-      hms = builtins.concatStringsSep " && " [
-        ''nh home switch -c maas -o "$HOME/_/result" "$HOME/_"''
-        "aerospace reload-config"
-        ''rm -f "$ZDOTDIR/.zcompdump"''
-        sz
-      ];
+      hms = builtins.concatStringsSep " && " (
+        [''nh home switch -c maas -o "$HOME/_/result" "$HOME/_"'']
+        ++ lib.optional config.programs.aerospace.enable "aerospace reload-config"
+        ++ [
+          ''rm -f "$ZDOTDIR/.zcompdump"''
+          sz
+        ]
+      );
       hsm = hms;
       ncg = "nix-collect-garbage";
       nfu = "nix flake update";
@@ -235,13 +237,13 @@ in {
       insomniac = "sudo pmset -a disablesleep $((1 - $(pmset -g | awk '/SleepDisabled/ {print $2}'))) && pmset -g | grep SleepDisabled";
       af = "aerospace fullscreen";
 
-      dev = "devin-insiders --permission-mode smart";
+      dev = "devin-insiders";
       devc = "devin-insiders --cloud";
       devin-dev = "target/debug/devin";
       devin-onboard = ''XDG_DATA_HOME="$(mktemp -d)" devin'';
       dev-onboard = ''XDG_DATA_HOME="$(mktemp -d)" cargo run --'';
-      dev-max = "XDG_DATA_HOME=$HOME/.devin-max devin-insiders --permission-mode smart";
-      dev-free = "XDG_DATA_HOME=$HOME/.devin-free devin-insiders --permission-mode smart";
+      dev-max = "XDG_DATA_HOME=$HOME/.devin-max devin-insiders";
+      dev-free = "XDG_DATA_HOME=$HOME/.devin-free devin-insiders";
 
       cop = "copilot --yolo";
       _cop = "pnpm run cli";
