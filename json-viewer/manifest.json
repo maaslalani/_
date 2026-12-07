@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "JSON Viewer",
+  "version": "1.0.0",
+  "description": "Formats raw JSON documents in the browser with syntax highlighting and collapsible nodes.",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -15,7 +15,7 @@
           --replace-fail ' && (( $+commands[who] ))' ' && false'
       '';
   });
-  rexSession = label: window: cwd: ''rex do session.select session_id="$( (rex session inspect "${label}" --json 2>/dev/null || rex new "${label}" --window "${window}" --cwd "${cwd}" --json) | jq -r .session_id)" >/dev/null'';
+  herdrWorkspace = label: cwd: ''() { setopt localoptions pipefail; local W; W=$(herdr workspace list | jq -r --arg l "${label}" 'first(.result.workspaces[] | select(.label==$l).workspace_id) // empty') || return; if [[ -n "$W" ]]; then herdr workspace focus "$W" >/dev/null; else herdr workspace create --cwd "${cwd}" --label "${label}" --focus >/dev/null; fi }'';
   zoxideInit = pkgs.runCommand "zoxide-init.zsh" {} "${config.programs.zoxide.package}/bin/zoxide init zsh > $out";
 in {
   home.file.".hushlogin".text = "";
@@ -210,7 +210,10 @@ in {
 
       # nix
       hms = builtins.concatStringsSep " && " (
-        [''nh home switch -c maas -o "$HOME/_/result" "$HOME/_"'']
+        [
+          ''nh home switch -c maas -o "$HOME/_/result" "$HOME/_"''
+          "(herdr server reload-config 2>/dev/null || true)"
+        ]
         ++ lib.optional config.programs.aerospace.enable "aerospace reload-config"
         ++ [
           ''rm -f "$ZDOTDIR/.zcompdump"''
@@ -225,14 +228,15 @@ in {
       ns = "open https://search.nixos.org/packages\\?channel=unstable";
 
       # misc
-      _ = rexSession "Dotfiles" "Dotfiles" "$HOME/_";
-      _dev = rexSession "Devin CLI" "main" "$HOME/Developer/devin/main/apps/chisel";
+      _ = herdrWorkspace "Dotfiles" "$HOME/_";
+      _dev = herdrWorkspace "Devin CLI" "$HOME/Developer/devin/main/apps/chisel";
       sz = builtins.concatStringsSep " && " [
         "unset __HM_ZSH_SESS_VARS_SOURCED"
         "unset __HM_SESS_VARS_SOURCED"
         "exec zsh"
       ];
-      notes = rexSession "Notes" "Notes" "$NOTES";
+      tn = "herdr-workspace-picker";
+      notes = herdrWorkspace "Notes" "$NOTES";
       todo = "$EDITOR $NOTES/todo.md";
       insomniac = "sudo pmset -a disablesleep $((1 - $(pmset -g | awk '/SleepDisabled/ {print $2}'))) && pmset -g | grep SleepDisabled";
       af = "aerospace fullscreen";

@@ -2,9 +2,8 @@ _: {
   programs.zsh.shellAliases.wt = ''
     () {
       setopt localoptions pipefail
-      local ROOT WT WIN LABEL BRANCH REF PR REPO DIR PREFIX
-      local TRACK=true
-      local -a CMD
+      local ROOT WT WS PANE LABEL BRANCH REF PR REPO DIR PREFIX
+      local TRACK=true SETUP=false
       [[ $# == 1 && -n "$1" ]] || { printf 'Usage: wt <branch|pull-request-url>\n' >&2; return 2 }
       ROOT=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) && ROOT="''${ROOT:h}"
       PREFIX=$(git rev-parse --show-prefix 2>/dev/null)
@@ -30,7 +29,7 @@ _: {
       WT=$(git -C "$ROOT" worktree list --porcelain | awk -v b="refs/heads/$BRANCH" '$1=="worktree"{w=substr($0,10)} $2==b{print w}') || return
       if [[ -n "$WT" ]]; then
         LABEL="''${WT#$ROOT/}"
-        WIN=$(rex window ls --json | jq -r --arg l "$LABEL" 'first(.windows[] | select(.label==$l).window_id) // empty') || return
+        WS=$(herdr workspace list | jq -r --arg l "$LABEL" 'first(.result.workspaces[] | select(.label==$l).workspace_id) // empty') || return
       else
         WT="$ROOT/$BRANCH"
         LABEL="$BRANCH"
@@ -48,10 +47,16 @@ _: {
             git -C "$ROOT" config "branch.$BRANCH.remote" origin && git -C "$ROOT" config "branch.$BRANCH.merge" "refs/heads/$BRANCH" || return
           fi
         fi
-        CMD=(-- zsh -c '{ [[ ! -x setup.sh ]] || ./setup.sh } && exec zsh')
+        SETUP=true
       fi
       [[ -d "$WT/$PREFIX" ]] || PREFIX=
-      [[ -n "$WIN" ]] || WIN=$(rex window new "$LABEL" --cwd "$WT/$PREFIX" --json "''${CMD[@]}" | jq -er .window_id) || return
-      rex window focus "$WIN" >/dev/null
+      if [[ -n "$WS" ]]; then
+        herdr workspace focus "$WS" >/dev/null
+      else
+        PANE=$(herdr workspace create --cwd "$WT/$PREFIX" --label "$LABEL" --focus | jq -er .result.root_pane.pane_id) || return
+        if [[ "$SETUP" == true && -x "$WT/$PREFIX/setup.sh" ]]; then
+          herdr pane run "$PANE" ./setup.sh >/dev/null
+        fi
+      fi
     }'';
 }
