@@ -55,7 +55,7 @@ _: {
       else
         PANE=$(herdr workspace create --cwd "$WT/$PREFIX" --label "$LABEL" --focus | jq -er .result.root_pane.pane_id) || return
         if [[ "$SETUP" == true && -x "$WT/$PREFIX/setup.sh" ]]; then
-          herdr pane run "$PANE" ./setup.sh >/dev/null
+          herdr pane run "$PANE" './setup.sh && cargo build -p chisel' >/dev/null
         fi
       fi
     }'';
