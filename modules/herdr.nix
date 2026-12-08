@@ -52,24 +52,30 @@ in {
 
     [theme]
     name = "terminal"
+    auto_switch = true
+    dark_name = "terminal"
+    light_name = "one-light"
 
-    [theme.custom]
+    [theme.custom.dark]
     accent = "${colors.separator}"
     panel_bg = "${colors.primary.background}"
-    surface0 = "${colors.primary.background}"
-    surface1 = "${colors.normal.black}"
+    sidebar_bg = "reset"
+    active_row_bg = "${colors.normal.black}"
+    selection_bg = "${colors.bright.black}"
+    surface0 = "${colors.normal.black}"
+    surface1 = "${colors.bright.black}"
     surface_dim = "${colors.normal.black}"
     overlay0 = "${colors.separator}"
     overlay1 = "${colors.primary.foreground}"
-    text = "${colors.primary.foreground}"
-    subtext0 = "${colors.separator}"
+    subtext0 = "${colors.primary.foreground}"
+    text = "${colors.bright.white}"
     mauve = "${colors.normal.magenta}"
     green = "${colors.normal.green}"
     yellow = "${colors.normal.yellow}"
     red = "${colors.normal.red}"
     blue = "${colors.normal.blue}"
     teal = "${colors.normal.cyan}"
-    peach = "${colors.normal.yellow}"
+    peach = "${colors.bright.yellow}"
 
     [keys]
     prefix = "ctrl+a"
@@ -81,7 +87,9 @@ in {
     [ui]
     confirm_close = false
     hide_tab_bar_when_single_tab = true
-    pane_borders = false
+    pane_borders = "auto"
+    pane_gaps = false
+    pane_outer_borders = false
     prompt_new_tab_name = false
   '';
 }
