@@ -84,6 +84,12 @@ in {
     previous_workspace = "prefix+p"
     split_vertical = "prefix+quote"
 
+    [[keys.command]]
+    key = "prefix+_"
+    type = "shell"
+    command = "${workspacePicker}/bin/herdr-workspace-picker Dotfiles"
+    description = "dotfiles"
+
     [ui]
     confirm_close = false
     hide_tab_bar_when_single_tab = true
