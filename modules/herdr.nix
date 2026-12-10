@@ -77,6 +77,9 @@ in {
     teal = "${colors.normal.cyan}"
     peach = "${colors.bright.yellow}"
 
+    [terminal]
+    kitty_graphics = true
+
     [keys]
     prefix = "ctrl+a"
     workspace_picker = "prefix+s"

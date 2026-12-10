@@ -30,6 +30,7 @@
     chafa
     charm-freeze
     cmark-gfm
+    colima
     comma
     cook-cli
     coreutils
@@ -39,6 +40,7 @@
     docker
     eza
     fd
+    flock
     fnlfmt
     gh-dash
     glow
@@ -62,6 +64,7 @@
     jq
     melt
     mosh
+    nodejs_24
     openssl
     pastel
     pnpm
@@ -76,6 +79,7 @@
     skate
     tdf
     tinymist
+    tmux
     tree-sitter
     ttyd
     typescript
@@ -93,7 +97,7 @@
     antigravity-cli
     claude-code
     # codex
-    crush
+    # crush
     gemini-cli-bin
     ollama
     omp
